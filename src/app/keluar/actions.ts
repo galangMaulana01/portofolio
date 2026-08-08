@@ -12,15 +12,15 @@ export async function recordManualOutboundAction(formData: FormData) {
   const note = String(formData.get("note") ?? "").trim();
 
   if (!productId || !MANUAL_OUTBOUND_TYPES.includes(type) || !Number.isFinite(qty) || qty <= 0) {
-    redirect("/stok/keluar?error=" + encodeURIComponent("Produk, alasan, dan qty (>0) wajib diisi dengan benar"));
+    redirect("/keluar?error=" + encodeURIComponent("Produk, alasan, dan qty (>0) wajib diisi dengan benar"));
   }
 
   try {
     await recordManualOutbound({ productId, type, qty, note: note || null });
   } catch (e) {
-    redirect("/stok/keluar?error=" + encodeURIComponent((e as Error).message));
+    redirect("/keluar?error=" + encodeURIComponent((e as Error).message));
   }
 
-  revalidatePath("/stok");
-  revalidatePath("/stok/keluar");
+  revalidatePath("/");
+  revalidatePath("/keluar");
 }

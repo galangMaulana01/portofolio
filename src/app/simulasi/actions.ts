@@ -20,16 +20,16 @@ export async function createOrderAction(formData: FormData) {
   }
 
   if ((channel !== "SHOPEE" && channel !== "TIKTOK") || !externalOrderId || items.length === 0) {
-    redirect("/stok/simulasi?error=" + encodeURIComponent("Channel, ID order, dan minimal 1 item wajib diisi"));
+    redirect("/simulasi?error=" + encodeURIComponent("Channel, ID order, dan minimal 1 item wajib diisi"));
   }
 
   try {
     await createOrder(channel, externalOrderId, items);
   } catch (e) {
-    redirect("/stok/simulasi?error=" + encodeURIComponent((e as Error).message));
+    redirect("/simulasi?error=" + encodeURIComponent((e as Error).message));
   }
 
-  revalidatePath("/stok/simulasi");
+  revalidatePath("/simulasi");
 }
 
 export async function fulfillOrderAction(formData: FormData) {
@@ -37,10 +37,10 @@ export async function fulfillOrderAction(formData: FormData) {
   try {
     await fulfillOrder(orderId);
   } catch (e) {
-    redirect("/stok/simulasi?error=" + encodeURIComponent((e as Error).message));
+    redirect("/simulasi?error=" + encodeURIComponent((e as Error).message));
   }
-  revalidatePath("/stok");
-  revalidatePath("/stok/simulasi");
+  revalidatePath("/");
+  revalidatePath("/simulasi");
 }
 
 export async function cancelOrderAction(formData: FormData) {
@@ -48,9 +48,9 @@ export async function cancelOrderAction(formData: FormData) {
   try {
     await cancelOrder(orderId);
   } catch (e) {
-    redirect("/stok/simulasi?error=" + encodeURIComponent((e as Error).message));
+    redirect("/simulasi?error=" + encodeURIComponent((e as Error).message));
   }
-  revalidatePath("/stok/simulasi");
+  revalidatePath("/simulasi");
 }
 
 export async function createReturnAction(formData: FormData) {
@@ -59,30 +59,30 @@ export async function createReturnAction(formData: FormData) {
   const qty = Number(formData.get("qty"));
 
   if (!orderId || !productId || !Number.isFinite(qty) || qty <= 0) {
-    redirect("/stok/simulasi?error=" + encodeURIComponent("Order, produk, dan qty (>0) wajib diisi"));
+    redirect("/simulasi?error=" + encodeURIComponent("Order, produk, dan qty (>0) wajib diisi"));
   }
 
   try {
     await createReturn(orderId, productId, qty);
   } catch (e) {
-    redirect("/stok/simulasi?error=" + encodeURIComponent((e as Error).message));
+    redirect("/simulasi?error=" + encodeURIComponent((e as Error).message));
   }
 
-  revalidatePath("/stok/simulasi");
-  revalidatePath("/stok/retur");
+  revalidatePath("/simulasi");
+  revalidatePath("/retur");
 }
 
 export async function importOrdersCsvAction(formData: FormData) {
   const file = formData.get("file") as File | null;
   if (!file || file.size === 0) {
-    redirect("/stok/simulasi?error=" + encodeURIComponent("Pilih file CSV terlebih dahulu"));
+    redirect("/simulasi?error=" + encodeURIComponent("Pilih file CSV terlebih dahulu"));
   }
 
   const text = await file!.text();
   const result = await importOrdersCsv(text);
 
-  revalidatePath("/stok/simulasi");
+  revalidatePath("/simulasi");
 
   const summary = `Impor selesai: ${result.ordersCreated} order dibuat` + (result.errors.length > 0 ? `, ${result.errors.length} gagal (${result.errors.slice(0, 3).join("; ")})` : "");
-  redirect("/stok/simulasi?info=" + encodeURIComponent(summary));
+  redirect("/simulasi?info=" + encodeURIComponent(summary));
 }

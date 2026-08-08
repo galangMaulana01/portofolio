@@ -1,7 +1,6 @@
 # Sistem Rekonsiliasi Stok
 
 Submission untuk bounty VibeDev: **Sistem Rekonsiliasi Stok untuk Brand Skincare Indonesia**.
-Aplikasi hidup di route `/stok` pada project Next.js ini (tidak mengganggu halaman utama `/`).
 
 Stack: **Next.js (App Router) + TypeScript + Supabase (Postgres)**, sesuai ketentuan brief.
 
@@ -14,7 +13,7 @@ Tidak ada kolom "jumlah stok" yang di-mutate di tabel manapun. Satu-satunya sumb
 `SUM(quantity)` dari tabel ini lewat view `v_product_balances` / `v_batch_balances`. Setiap baris ledger
 punya `reference_type` + `reference_id` yang menunjuk balik ke order/retur/opname/penerimaan maklon yang
 memicunya, sehingga selisih apa pun bisa di-drill sampai ketemu sumbernya di halaman **Rekonsiliasi**
-(`/stok/ledger`).
+(`/ledger`).
 
 Fungsi mutasi (`fefo_outbound`, `fulfill_order`, `create_return`, `resolve_return`,
 `start_opname_session`, `apply_opname_session`, `receive_maklon`) ditulis sebagai fungsi Postgres
@@ -34,7 +33,7 @@ terpisah dari sisi aplikasi yang bisa gagal di tengah jalan.
 - **Kondisi retur diputuskan gudang secara manual** (halaman Retur) -- hanya kondisi "layak jual" yang
   menambah stok; "rusak"/"hilang" tetap tercatat di ledger (qty 0) supaya jejaknya tetap terlihat saat
   drill-down, tapi tidak menambah stok yang bisa dijual.
-- **Tanpa integrasi API marketplace.** Halaman **Simulasi Marketplace** (`/stok/simulasi`) punya tombol
+- **Tanpa integrasi API marketplace.** Halaman **Simulasi Marketplace** (`/simulasi`) punya tombol
   untuk membuat pesanan, menandai terkirim, membatalkan, dan mensimulasikan retur -- semuanya lewat
   fungsi service yang sama (`src/lib/stok/marketplace.ts`) yang nanti dipakai webhook API sungguhan, jadi
   tombol tinggal diganti tanpa mengubah logika inti. Impor CSV (`channel,external_order_id,listing_sku,quantity`)
@@ -47,7 +46,7 @@ terpisah dari sisi aplikasi yang bisa gagal di tengah jalan.
 supabase/migrations/0001_init.sql   Skema, view saldo, dan seluruh fungsi mutasi
 src/lib/stok/                       Domain service layer (satu file per area, semua akses Supabase lewat sini)
 src/lib/supabase/server.ts          Client Supabase server-only (service role key)
-src/app/stok/                       Halaman-halaman (App Router, Server Components + Server Actions)
+src/app/                            Halaman-halaman (App Router, Server Components + Server Actions)
 ```
 
 Halaman yang ada: Dashboard, Simulasi Marketplace, Retur, Barang Masuk (maklon), Keluar Manual,
@@ -84,14 +83,14 @@ npm install
 npm run dev
 ```
 
-Buka `http://localhost:3000/stok`.
+Buka `http://localhost:3000`.
 
 ### 4. Deploy ke Vercel
 
 1. Import repo ini ke Vercel.
 2. Set environment variables `SUPABASE_URL` dan `SUPABASE_SERVICE_ROLE_KEY` di project settings Vercel
    (Production + Preview).
-3. Deploy. Root project tetap portfolio (`/`); sistem stok live di `/stok`.
+3. Deploy.
 
 ## Cara demo cepat
 

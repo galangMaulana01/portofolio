@@ -10,15 +10,15 @@ export async function resolveReturnAction(formData: FormData) {
   const condition = String(formData.get("condition") ?? "") as ReturnCondition;
 
   if (!returnId || !["SELLABLE", "DAMAGED", "LOST"].includes(condition)) {
-    redirect("/stok/retur?error=" + encodeURIComponent("Kondisi retur tidak valid"));
+    redirect("/retur?error=" + encodeURIComponent("Kondisi retur tidak valid"));
   }
 
   try {
     await resolveReturn(returnId, condition);
   } catch (e) {
-    redirect("/stok/retur?error=" + encodeURIComponent((e as Error).message));
+    redirect("/retur?error=" + encodeURIComponent((e as Error).message));
   }
 
-  revalidatePath("/stok");
-  revalidatePath("/stok/retur");
+  revalidatePath("/");
+  revalidatePath("/retur");
 }

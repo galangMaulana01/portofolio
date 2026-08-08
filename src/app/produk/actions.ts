@@ -9,7 +9,7 @@ export async function createProductAction(formData: FormData) {
   const name = String(formData.get("name") ?? "").trim();
   if (!sku || !name) throw new Error("SKU dan nama produk wajib diisi");
   await createProduct(sku, name);
-  revalidatePath("/stok/produk");
+  revalidatePath("/produk");
 }
 
 const MAX_BUNDLE_ITEMS = 6;
@@ -29,5 +29,5 @@ export async function createBundleAction(formData: FormData) {
   }
 
   await createBundleRecipe(bundleSku, label || null, items);
-  revalidatePath("/stok/produk");
+  revalidatePath("/produk");
 }

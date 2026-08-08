@@ -50,7 +50,7 @@ export default async function OpnamePage() {
                     {s.status === "OPEN" ? <Badge tone="yellow">OPEN</Badge> : <Badge tone="green">APPLIED</Badge>}
                   </td>
                   <td className={td}>
-                    <Link href={`/stok/opname/${s.id}`} className="underline text-sm">
+                    <Link href={`/opname/${s.id}`} className="underline text-sm">
                       Buka
                     </Link>
                   </td>

@@ -12,7 +12,7 @@ export async function receiveMaklonAction(formData: FormData) {
   const note = String(formData.get("note") ?? "").trim();
 
   if (!productId || !batchCode || !Number.isFinite(qty) || qty <= 0) {
-    redirect("/stok/masuk?error=" + encodeURIComponent("Produk, kode batch, dan qty (>0) wajib diisi"));
+    redirect("/masuk?error=" + encodeURIComponent("Produk, kode batch, dan qty (>0) wajib diisi"));
   }
 
   try {
@@ -24,9 +24,9 @@ export async function receiveMaklonAction(formData: FormData) {
       note: note || null,
     });
   } catch (e) {
-    redirect("/stok/masuk?error=" + encodeURIComponent((e as Error).message));
+    redirect("/masuk?error=" + encodeURIComponent((e as Error).message));
   }
 
-  revalidatePath("/stok");
-  revalidatePath("/stok/masuk");
+  revalidatePath("/");
+  revalidatePath("/masuk");
 }

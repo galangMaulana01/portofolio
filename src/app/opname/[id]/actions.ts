@@ -15,16 +15,16 @@ export async function saveCountsAction(sessionId: string, formData: FormData) {
     }
   }
   await Promise.all(updates);
-  revalidatePath(`/stok/opname/${sessionId}`);
+  revalidatePath(`/opname/${sessionId}`);
 }
 
 export async function applyOpnameSessionAction(sessionId: string) {
   try {
     await applyOpnameSession(sessionId);
   } catch (e) {
-    redirect(`/stok/opname/${sessionId}?error=` + encodeURIComponent((e as Error).message));
+    redirect(`/opname/${sessionId}?error=` + encodeURIComponent((e as Error).message));
   }
-  revalidatePath("/stok");
-  revalidatePath(`/stok/opname/${sessionId}`);
-  revalidatePath("/stok/opname");
+  revalidatePath("/");
+  revalidatePath(`/opname/${sessionId}`);
+  revalidatePath("/opname");
 }

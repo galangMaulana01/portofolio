@@ -72,7 +72,7 @@ export default async function LedgerPage({
             <button type="submit" className="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium bg-slate-900 text-white hover:bg-slate-700">
               Terapkan Filter
             </button>{" "}
-            <Link href="/stok/ledger" className="text-sm underline ml-2">
+            <Link href="/ledger" className="text-sm underline ml-2">
               Reset
             </Link>
           </div>
@@ -102,12 +102,12 @@ export default async function LedgerPage({
                   <tr key={m.id}>
                     <td className={td}>{formatDateTime(m.occurred_at)}</td>
                     <td className={td}>
-                      <Link href={`/stok/ledger?product=${m.product_id}`} className="hover:underline">
+                      <Link href={`/ledger?product=${m.product_id}`} className="hover:underline">
                         {m.product_sku}
                       </Link>
                     </td>
                     <td className={td}>
-                      <Link href={`/stok/ledger?product=${m.product_id}&batch=${m.batch_id}`} className="hover:underline">
+                      <Link href={`/ledger?product=${m.product_id}&batch=${m.batch_id}`} className="hover:underline">
                         {m.batch_code}
                       </Link>
                     </td>
