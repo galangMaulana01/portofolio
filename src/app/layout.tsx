@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import { getHealthFlags } from "@/lib/stok/health";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Sistem Rekonsiliasi Stok",
@@ -19,11 +22,35 @@ const NAV = [
   { href: "/produk", label: "Produk & Bundle" },
 ];
 
-export default function RootLayout({
+/**
+ * Badge notifikasi di nav murni in-app (tidak ada email/push -- itu butuh
+ * layanan pihak ketiga yang di luar cakupan MVP fase 1). Dihitung dari
+ * flag yang sama dengan kartu "Pemeriksaan Konsistensi Harian" di Dashboard,
+ * supaya operator sadar ada yang perlu diperiksa tanpa harus buka Dashboard
+ * dulu. Dibungkus try/catch agar error di sini tidak merusak seluruh layout.
+ */
+async function getNotificationCount(): Promise<number> {
+  try {
+    const health = await getHealthFlags();
+    return (
+      health.negativeBatches.length +
+      health.staleReservedOrders.length +
+      health.stalePendingReturns.length +
+      health.tiktokClaimsDueSoon.length +
+      health.expiringBatches.length
+    );
+  } catch {
+    return 0;
+  }
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const notificationCount = await getNotificationCount();
+
   return (
     <html lang="id">
       <body className="min-h-screen bg-slate-50 text-slate-900">
@@ -35,9 +62,14 @@ export default function RootLayout({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="px-3 py-1.5 rounded hover:bg-white/10 whitespace-nowrap"
+                  className="relative px-3 py-1.5 rounded hover:bg-white/10 whitespace-nowrap"
                 >
                   {item.label}
+                  {item.href === "/" && notificationCount > 0 && (
+                    <span className="ml-1.5 inline-flex items-center justify-center rounded-full bg-red-500 text-white text-[11px] font-bold px-1.5 py-0.5 align-middle">
+                      {notificationCount}
+                    </span>
+                  )}
                 </Link>
               ))}
             </nav>

@@ -85,6 +85,13 @@ npm run dev
 
 Buka `http://localhost:3000`.
 
+### 3.5. (Opsional) Isi data contoh
+
+Supaya aplikasi tidak kosong saat pertama dibuka, jalankan `supabase/seed.sql` di **SQL Editor**
+(setelah migration) -- isinya 5 produk skincare contoh, beberapa batch dengan variasi tanggal
+kedaluwarsa, dan 1 resep bundle. Aman dijalankan berkali-kali (idempoten, tidak dobel data kalau
+di-run ulang).
+
 ### 4. Deploy ke Vercel
 
 1. Import repo ini ke Vercel.
@@ -104,10 +111,16 @@ Buka `http://localhost:3000`.
    koreksi, lalu cek di **Rekonsiliasi** bahwa koreksi itu muncul sebagai baris ledger yang bisa
    ditelusuri balik ke sesi opname-nya.
 
-## Yang belum dibangun (di luar cakupan fase 1 MVP)
+## Notifikasi & pengingat: keputusan desain
 
-Pengiriman notifikasi aktual (email/push) untuk barang mendekati kedaluwarsa dan pengingat klaim TikTok
-belum dibangun -- keduanya sudah dihitung dan ditandai sebagai flag di Dashboard (bagian "Pemeriksaan
-Konsistensi Harian"), tapi belum dikirim lewat kanal apa pun. Pemeriksaan konsistensi harian saat ini
-dijalankan on-demand setiap Dashboard dibuka; di produksi cukup dipanggil dari cron harian yang menulis
+Notifikasi barang mendekati kedaluwarsa dan pengingat klaim TikTok **ada dan aktif**, tapi
+pengirimannya murni **in-app** -- badge merah di nav (jumlah total kejanggalan) dan rincian lengkap
+di kartu "Pemeriksaan Konsistensi Harian" pada Dashboard. Tidak ada email/push/SMS yang benar-benar
+terkirim, karena itu butuh layanan pihak ketiga (mis. Resend/Twilio) dan kredensialnya -- di luar
+cakupan yang bisa dipenuhi tanpa akses akun tersebut. Keduanya dihitung dari query yang sama; kalau
+nanti mau ditambah pengiriman email, tinggal panggil `getHealthFlags()` dari cron job dan kirim
+hasilnya lewat provider pilihan, tanpa mengubah logika perhitungannya.
+
+Pemeriksaan konsistensi harian saat ini dijalankan on-demand setiap halaman dibuka (bukan cron
+terjadwal) -- cukup untuk demo, dan di produksi tinggal dipanggil dari cron harian yang menulis
 hasilnya ke tempat yang sama.
