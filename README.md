@@ -1,5 +1,9 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+> **Sistem Rekonsiliasi Stok** (bounty submission) hidup di route `/stok` dalam project ini. Lihat
+> [`docs/stok-rekonsiliasi.md`](docs/stok-rekonsiliasi.md) untuk setup Supabase, environment variables,
+> dan cara deploy.
+
 ## Getting Started
 
 First, run the development server:
